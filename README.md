@@ -8,9 +8,9 @@ It lives in its own repository, `LEMACONnect/lema-platter-theme` (it began as th
 
 Settings › Look › **Install from GitHub**, paste the link, then **Use for everyone**:
 
-- this repository: `https://github.com/LEMACONnect/lema-platter-theme` (or a tag: `…/tree/v1.2.1`)
+- this repository: `https://github.com/LEMACONnect/lema-platter-theme` (or a tag: `…/tree/v1.2.2`)
 
-A private repository needs a GitHub token with read access to its contents: paste it in the same window (it is used for that download only), or set `THEME_GITHUB_TOKEN` on the server so **Update** works later.
+The repository is public, so no token is needed. If it is ever made private, it needs a GitHub token with read access to its contents: paste it in the same window (it is used for that download only), or set `THEME_GITHUB_TOKEN` on the server so **Update** works later.
 
 A deployment can also install it at start-up: `PLATTER_THEME_REPO=https://github.com/LEMACONnect/lema-platter-theme` with `PLATTER_BRAND=lema` (see `deploy/LEMA-DEPLOYMENT.md`).
 
@@ -42,4 +42,8 @@ The design system these values come from is the **LEMA Platter** design system: 
 2. Bump `version` in `brand.json`.
 3. Push, then Settings › Look › **Update** on the deployment (or restart it when it installs from `PLATTER_THEME_REPO`).
 
-Text colours here pass 4.5:1 on their backgrounds in both modes; the code-match dots and duration marker pass 3:1.
+Text colours here pass 4.5:1 on their backgrounds in both modes; the code-match dots, duration marker and chart lines pass 3:1.
+
+## Works with
+
+Platter 1.17.7 including the `neon_main` work (checked 2026-12-04). neon's new table, link, tag and Buyout status variables are worked out from this theme's colours or keep Platter's defaults; nothing here needs to change for them.
