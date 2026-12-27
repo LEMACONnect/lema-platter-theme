@@ -2,13 +2,13 @@
 
 The LEMA Construction look for [Platter](https://platter.studio): a theme package in Platter's `platter-brand/1` format. Platter itself ships with no LEMA content; this repository is where everything LEMA lives (the theme, logos, fonts and the notes for LEMA's own deployment).
 
-It lives in its own repository, `LEMACONnect/lema-platter-theme` (it began as the `theme/lema` branch of the Platter repository, which stays as a copy until Platter's docs point here).
+It lives in its own repository, `LEMACONnect/lema-platter-theme` (the legacy `theme/lema` branch in the Platter repository has been retired).
 
 ## Install it in Platter
 
 Settings › Look › **Install from GitHub**, paste the link, then **Use for everyone**:
 
-- this repository: `https://github.com/LEMACONnect/lema-platter-theme` (or a tag: `…/tree/v1.2.2`)
+- this repository: `https://github.com/LEMACONnect/lema-platter-theme` (or a tag: `…/tree/v1.3.0`)
 
 The repository is public, so no token is needed. If it is ever made private, it needs a GitHub token with read access to its contents: paste it in the same window (it is used for that download only), or set `THEME_GITHUB_TOKEN` on the server so **Update** works later.
 
@@ -46,4 +46,4 @@ Text colours here pass 4.5:1 on their backgrounds in both modes; the code-match 
 
 ## Works with
 
-Platter 1.17.7 including the `neon_main` work (checked 2026-12-04). neon's new table, link, tag and Buyout status variables are worked out from this theme's colours or keep Platter's defaults; nothing here needs to change for them.
+Platter 1.22.0+ including full PH14 theming support (complete light/dark rail overrides, `--rail-bad`, `--shadow-lift`, `--shadow-card`, `--design-build`, `--canvas-*` drafting chrome, explicit `modes` metadata, per-user brand selection, and branded PDF exports). Passes `npm run brand -- check ../lema-platter-theme --strict`.

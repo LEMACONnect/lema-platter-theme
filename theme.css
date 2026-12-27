@@ -1,8 +1,12 @@
 /*
- * LEMA Platter theme (platter-brand/1). Tokens from the LEMA Platter design system: navy for structure, sky for what
- * needs a person (with a dark navy label: white on sky is too faint), charcoal text, Overpass titles, Red Hat Text
- * for reading and IBM Plex Mono for tags, figures and codes, square-leaning corners, the four-colour cube line.
- * Every selector starts with html[data-theme] so it beats Platter's built-in theme.
+ * LEMA Platter theme (platter-brand/1, v1.3.0). Tokens from the LEMA Platter design system:
+ * navy for structure, sky for what needs a person (with a dark navy label on fills and deep cerulean for
+ * light-mode text), charcoal text, Overpass titles, Red Hat Text for reading and IBM Plex Mono for tags,
+ * figures and codes, square-leaning corners, and the four-colour cube line.
+ *
+ * Selectors start with html[data-theme] so they beat Platter's built-in Field Ink theme, and also target
+ * scoped [data-theme="platter"] / [data-theme="platter-dark"] containers so Settings › Appearance theme
+ * cards and swatches render LEMA's true light and dark palettes.
  */
 @font-face { font-family: 'Red Hat Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/red-hat-text-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Red Hat Text'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/red-hat-text-latin-400-italic.woff2) format('woff2'); }
@@ -27,25 +31,31 @@ html[data-theme] {
   --radius-box: 6px;
 
   --rail-bg: #0e3a54;
-  --rail-fg: #a9c3d3;
+  --rail-fg: #b8cfdd;
   --rail-strong: #ffffff;
   --rail-muted: #9dbacb;
-  --rail-hover: #123f5b;
-  --rail-active: #164b6b;
-  --rail-field: #123f5b;
-  --rail-line: #2b5a77;
+  --rail-hover: #134461;
+  --rail-active: #185173;
+  --rail-field: #12405c;
+  --rail-line: #285673;
   --rail-accent: #00adef;
   --rail-accent-soft: #8addfb;
+  --rail-bad: #f6b0a8;
+  --rail-w-open: 15rem;
+  --rail-w-collapsed: 4.25rem;
+  --shadow-lift: 0 2px 6px rgb(14 58 84 / 0.14);
+  --shadow-card: 0 12px 28px -18px rgb(14 58 84 / 0.22);
   --brand-mark-radius: 0;
   --brand-mark-tilt: 0deg;
   --brand-stripe: linear-gradient(90deg, #9fbc5b 0 25%, #00adef 25% 50%, #5262a6 50% 75%, #1c6f47 75% 100%);
 }
 
-html[data-theme="platter"] {
+html[data-theme="platter"],
+[data-theme="platter"] {
   --color-base-100: #ffffff;
-  --color-base-200: #f6f8fa;
-  --color-base-300: #dde3e9;
-  --color-base-content: #35363a;
+  --color-base-200: #eff3f7;
+  --color-base-300: #cfd9e2;
+  --color-base-content: #2f3338;
   --color-primary: #0e3a54;
   --color-primary-content: #ffffff;
   --color-secondary: #5262a6;
@@ -62,22 +72,37 @@ html[data-theme="platter"] {
   --color-warning-content: #2a1c00;
   --color-error: #c0392b;
   --color-error-content: #ffffff;
+  /* rail (mirrored on scoped [data-theme="platter"] so Settings theme previews match) */
+  --rail-bg: #0e3a54;
+  --rail-fg: #b8cfdd;
+  --rail-strong: #ffffff;
+  --rail-muted: #9dbacb;
+  --rail-hover: #134461;
+  --rail-active: #185173;
+  --rail-field: #12405c;
+  --rail-line: #285673;
+  --rail-accent: #00adef;
+  --rail-accent-soft: #8addfb;
+  --rail-bad: #f6b0a8;
+  --shadow-lift: 0 2px 6px rgb(14 58 84 / 0.14);
+  --shadow-card: 0 12px 28px -18px rgb(14 58 84 / 0.22);
+  /* charts, tags, tables */
   --chart-actual: #0073a1;
   --chart-plan: #c47c00;
-  /* tables and tags */
   --linked: #5262a6;
-  --band: #edf1f4;
-  --line-soft: #e3e8ec;
+  --design-build: #5a5195;
+  --band: #e6edf3;
+  --line-soft: #dfe6ec;
   --warning-ink: #8a5a00;
   /* budget table (Platter PH14-D04) */
   --status-in: #0e3a54;
   --status-in-content: #ffffff;
   --status-alt: #fcefcc;
   --status-alt-content: #8a5a00;
-  --status-out: #edf1f4;
-  --status-out-content: #4e555e;
+  --status-out: #e6edf3;
+  --status-out-content: #49525c;
   --num-typed: #0073a1;
-  --num-calc: #6d757f;
+  --num-calc: #5b6672;
   --match-exact: #1c6f47;
   --match-learned: #0073a1;
   --match-suggested: #0090c9;
@@ -89,7 +114,7 @@ html[data-theme="platter"] {
   --alternate-soft: #fcefcc;
   --allowance: #5262a6;
   --allowance-soft: #e7e9f4;
-  --needs-you: #0073a1;
+  --needs-you: #00628b;
   --needs-you-soft: #e6f7fe;
   --changed: #5262a6;
   --changed-soft: #e7e9f4;
@@ -101,13 +126,20 @@ html[data-theme="platter"] {
   --route-on: #0e3a54;
   --route-on-content: #ffffff;
   --route-knowledge: #5262a6;
-  --table-head-rule: #0e3a54;
+  --table-head-rule: #94aaba;
+  /* canvas chrome (Platter PH14-D08) */
+  --canvas-grid: #cfd9e2;
+  --canvas-selection: #0e3a54;
+  --canvas-handle-fill: #ffffff;
+  --canvas-handle-stroke: #0073a1;
+  --canvas-hover: #00adef;
 }
 
-html[data-theme="platter-dark"] {
-  --color-base-100: #0f2b3e;
-  --color-base-200: #0a2030;
-  --color-base-300: #1d4560;
+html[data-theme="platter-dark"],
+[data-theme="platter-dark"] {
+  --color-base-100: #192f40;
+  --color-base-200: #101f2b;
+  --color-base-300: #365266;
   --color-base-content: #e6eef3;
   --color-primary: #8addfb;
   --color-primary-content: #06202f;
@@ -115,7 +147,7 @@ html[data-theme="platter-dark"] {
   --color-secondary-content: #0d1430;
   --color-accent: #00adef;
   --color-accent-content: #06202f;
-  --color-neutral: #06202f;
+  --color-neutral: #061927;
   --color-neutral-content: #e6eef3;
   --color-info: #8addfb;
   --color-info-content: #06202f;
@@ -125,24 +157,37 @@ html[data-theme="platter-dark"] {
   --color-warning-content: #2a1c00;
   --color-error: #f2a39a;
   --color-error-content: #3a1210;
-  --rail-bg: #06202f;
-  --rail-hover: #0a2c40;
-  --rail-active: #123f5b;
-  --rail-field: #0a2c40;
+  /* dark-mode rail overrides (Platter PH14-D08) */
+  --rail-bg: #061927;
+  --rail-fg: #b8cfdd;
+  --rail-strong: #ffffff;
+  --rail-muted: #8faec2;
+  --rail-hover: #0d2b40;
+  --rail-active: #143d59;
+  --rail-field: #0b2436;
+  --rail-line: #1f445e;
+  --rail-accent: #00adef;
+  --rail-accent-soft: #8addfb;
+  --rail-bad: #f6b0a8;
+  --shadow-lift: 0 2px 8px rgb(2 12 20 / 0.44);
+  --shadow-card: 0 14px 32px -18px rgb(2 12 20 / 0.58);
+  /* charts, tags, tables */
   --chart-actual: #8addfb;
   --chart-plan: #f5c451;
   --linked: #9aa6da;
-  --band: #12324a;
-  --line-soft: #1a3b52;
+  --design-build: #b9b2ef;
+  --band: #213b4e;
+  --line-soft: #2a4355;
   --warning-ink: #f5c451;
+  /* budget table */
   --status-in: #e6eef3;
-  --status-in-content: #0a2030;
+  --status-in-content: #101f2b;
   --status-alt: #3a2f10;
   --status-alt-content: #f5c451;
-  --status-out: #1d4560;
-  --status-out-content: #a9c3d3;
+  --status-out: #274458;
+  --status-out-content: #b8cfdd;
   --num-typed: #8addfb;
-  --num-calc: #8ba6b8;
+  --num-calc: #93b0c4;
   --match-exact: #7fc9a1;
   --match-learned: #8addfb;
   --match-suggested: #00adef;
@@ -164,18 +209,82 @@ html[data-theme="platter-dark"] {
   --delta-up: #f2a39a;
   --delta-down: #7fc9a1;
   --route-on: #e6eef3;
-  --route-on-content: #0a2030;
+  --route-on-content: #101f2b;
   --route-knowledge: #9aa6da;
-  --table-head-rule: #8addfb;
+  --table-head-rule: #59788e;
+  /* canvas chrome */
+  --canvas-grid: #274458;
+  --canvas-selection: #8addfb;
+  --canvas-handle-fill: #192f40;
+  --canvas-handle-stroke: #8addfb;
+  --canvas-hover: #00adef;
 }
 
-/* titles in Helvetica bold, as in LEMA documents */
-html[data-theme] h1, html[data-theme] h2 { font-weight: 700; }
-
-/* Type weights and helper text from the LEMA Platter workflow board (Ryan, 2026-11-20 / 2026-11-22):
-   titles 700, labels and buttons 600, helper text and legends 500 at 70–82% so they read without shouting. */
-html[data-theme] .font-medium { font-weight: 600; }
+/* Typography hierarchy: Overpass bold headings, balanced medium/semibold weights, crisp form & table labels */
+html[data-theme] h1,
+html[data-theme] h2 { font-weight: 700; }
+html[data-theme] .font-medium { font-weight: 500; }
 html[data-theme] .btn { font-weight: 600; letter-spacing: 0; }
-html[data-theme] .pl-quiet { color: color-mix(in oklab, var(--color-base-content) 74%, transparent); }
-html[data-theme] .text-xs.pl-quiet, html[data-theme] .pl-f-hint { font-weight: 500; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
-html[data-theme] .pl-f-label { font-weight: 600; color: color-mix(in oklab, var(--color-base-content) 82%, transparent); }
+html[data-theme] .pl-rh { letter-spacing: 0.09em; }
+html[data-theme] .fieldset .label,
+html[data-theme] .stat-title {
+  color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+  font-weight: 500;
+}
+html[data-theme] .pl-grid-head,
+html[data-theme] .table thead th {
+  color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+  font-weight: 600;
+}
+
+/* Separate vibrant sky-blue decorative strokes (#00adef) from readable cerulean text in light mode */
+html[data-theme="platter"] .text-accent,
+html[data-theme="platter"] .badge-accent.badge-soft {
+  color: #00628b;
+}
+
+/* Tinted active filter pills so primary buttons keep visual hierarchy */
+html[data-theme="platter"] .btn.pl-chip-on {
+  background: #dceaf2;
+  color: #0e3a54;
+  border-color: #92b5c9;
+}
+html[data-theme="platter-dark"] .btn.pl-chip-on {
+  background: #123f5b;
+  color: #8addfb;
+  border-color: #4385a7;
+}
+
+/* Refined Design-Build card tint harmonized with LEMA's indigo palette */
+html[data-theme] .pl-db {
+  background: color-mix(in oklab, var(--design-build) 5%, var(--color-base-100)) !important;
+}
+
+/* Dark-mode rail edge and readable soft-neutral badges */
+html[data-theme="platter-dark"] .pl-rail {
+  border-right: 1px solid var(--rail-line);
+}
+html[data-theme="platter-dark"] .badge-neutral.badge-soft {
+  color: var(--color-base-content);
+  background-color: var(--color-base-200);
+  border-color: var(--color-base-300);
+}
+
+/* Active-project status dots on the navy rail & readable light admin status bar */
+html[data-theme="platter"] .pl-proj-item .bg-primary { background-color: #8addfb; }
+html[data-theme="platter"] .pl-proj-item .bg-success { background-color: #7fc9a1; }
+html[data-theme="platter"] .pl-proj-item .bg-info { background-color: #54c6ed; }
+html[data-theme] .pl-statusbar .pl-muted {
+  color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
+
+/* Architectural square-leaning sign-in CTA matching LEMA field corners */
+html[data-theme] .ml-panel .btn-primary {
+  border-radius: var(--radius-field);
+}
+
+/* Crisp readable timestamps inside soft info note banners in light mode */
+html[data-theme="platter"] [aria-label="Notes"] .alert-info.alert-soft .opacity-70 {
+  opacity: 1;
+  color: var(--num-calc);
+}

@@ -1,7 +1,7 @@
 {
   "format": "platter-brand/1",
   "id": "lema",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "company": "LEMA Construction",
   "product": "Platter",
   "tagline": "Efficient solutions for every build.",
@@ -16,5 +16,9 @@
   "mark": "mark.svg",
   "touchIcon": "touch-icon.png",
   "loader": "mark",
-  "rail": "mark"
+  "rail": "mark",
+  "modes": [
+    { "id": "platter", "label": "LEMA Light", "scheme": "light" },
+    { "id": "platter-dark", "label": "LEMA Dark", "scheme": "dark" }
+  ]
 }

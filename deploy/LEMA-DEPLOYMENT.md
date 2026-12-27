@@ -6,7 +6,7 @@ LEMA runs its own copy of Platter on Fly.io. Platter's repository is generic: th
 
 | Site | Fly app | Address | Deploys from |
 |---|---|---|---|
-| Production | `lema-platter` | `https://lema.platter.studio` | `neon_main` since 2026-12-03 (`deploy-neon.yml`: backs up the database and `/data` volume, checks the backup restores, then deploys). A push to `main` would still deploy `main` over it. |
+| Production | `lema-platter` | `https://lema.platter.studio` | `main` (`deploy-fly.yml`: backs up the database and `/data` volume, proves restore + migration, then deploys). |
 | Staging | `platter-dev` | `https://dev.platter.studio` | `dev_2` |
 
 Database: Fly Managed Postgres cluster `lema-platter-db` (production database, plus `platter_staging` for staging).
@@ -17,8 +17,8 @@ Platter's deploy workflows read these instead of naming LEMA in the code:
 
 | Variable | LEMA value | Used by |
 |---|---|---|
-| `FLY_PRODUCTION_APP` | `lema-platter` | Deploy to Fly.io (pushes to `main`), Deploy neon_main to production |
-| `PRODUCTION_HOST` | `lema.platter.studio` | Deploy to Fly.io and Deploy neon_main (certificate, `PUBLIC_URL`) |
+| `FLY_PRODUCTION_APP` | `lema-platter` | Deploy to Fly.io (pushes to `main`) |
+| `PRODUCTION_HOST` | `lema.platter.studio` | Deploy to Fly.io (certificate, `PUBLIC_URL`) |
 | `FLY_STAGING_APP` | `platter-dev` | Deploy to Fly.io (pushes to `dev_2`), Fly staging setup |
 | `STAGING_HOST` | `dev.platter.studio` | Deploy to Fly.io |
 | `FLY_DB_CLUSTER` | `lema-platter-db` | Fly staging setup |
@@ -51,4 +51,4 @@ Platter stopped shipping `brands/lema` in the image. That release reached produc
 - Settings › Look › **Install from GitHub** with this repository's link, then **Use for everyone**; or
 - set the Fly secrets above on `lema-platter` (the next start installs it and pins it).
 
-Tested against `neon_main` (Platter 1.17.7 with the neon work) on 2026-12-04: Platter's `npm run brand -- check --strict` passes, and Home, Dashboard, Jobs, the job page, Buyout log, Contacts, Communications, Project knowledge and Settings render in the LEMA look in light and dark. neon's new table, link and tag variables are worked out from this theme's colours, so they need no values here.
+Tested against Platter 1.22.0 (`dev_2`) with full PH14 theming: Platter's `npm run brand -- check ../lema-platter-theme --strict` passes with zero warnings, and Sign-in, Home, Dashboard, Jobs, the job page, Estimates/Budget, Buyout, Schedule, Planroom, Procurement, Closeout, and Settings (Appearance & Branding) render cleanly in LEMA Light and LEMA Dark.
